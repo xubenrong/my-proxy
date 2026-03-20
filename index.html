@@ -1,0 +1,21 @@
+<!-- GitHub免费接口代理，解决IP白名单报错 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>API代理</title>
+</head>
+<body>
+<script>
+// 你要访问的目标接口地址（把你报错的接口域名粘贴在这里）
+const targetUrl = "https://你报错的接口域名.com";
+
+// 监听请求，自动转发
+async function fetchProxy(url, options) {
+    const response = await fetch(targetUrl + url, options);
+    return response.json();
+}
+window.fetchProxy = fetchProxy;
+</script>
+</body>
+</html>
